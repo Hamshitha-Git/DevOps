@@ -1,30 +1,22 @@
 name: multi-job-pipeline
 on: push
+env:
+  trainer: jerrish
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      trainer: akshaya
     steps:
-      - name: Print a message
-        run: echo Build success!
-
+      - name: print a message
+        env:
+          trainer: trainer1
+        run: echo build is done by $trainer
+      - name: print a message
+        run: echo $trainer is the admin of the project
   test:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: Print a message
-        run: echo Test success!
-
-  push:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Print a message
-        run: echo push success!
-
-  deploy:
-    if: github.ref == 'refs/heads/feature'
-    needs: push
-    runs-on: ubuntu-latest
-    steps:
-      - name: Print a message
-        run: echo deploy success
+      - name: print a message
+        run: echo test is done by $trainer
