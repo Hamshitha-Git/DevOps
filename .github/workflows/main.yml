@@ -1,8 +1,10 @@
-name: hello workflow 
-on: push 
-jobs: 
-  say-hello: 
-    runs-on: ubuntu-latest 
-    steps: 
-      - name: print message 
-        run: echo "hello, github actions!"
+name: hello workflow
+on: push
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: print message
+        run: |
+          echo Github actions
+          echo Multiline command
