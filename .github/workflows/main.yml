@@ -1,10 +1,29 @@
-name: hello workflow
-on: workflow_dispatch
+name: multi-job-pipeline
+on: push
 jobs:
-  checkout:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Clone the repository
-        uses: actions/checkout@v6
       - name: Print a message
-        run: echo Successfully cloned
+        run: echo Build success!
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print a message
+        run: echo Test success!
+
+  push:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print a message
+        run: echo Push success!
+
+  deploy:
+    needs: push
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print a message
+        run: echo Deploy success!
