@@ -1,10 +1,10 @@
 name: hello workflow
-on: push
+on: workflow_dispatch
 jobs:
-  say-hello:
+  checkout:
     runs-on: ubuntu-latest
     steps:
-      - name: print message
-        run: |
-          echo Github actions
-          echo Multiline command
+      - name: Clone the repository
+        uses: actions/checkout@v6
+      - name: Print a message
+        run: echo Successfully cloned
